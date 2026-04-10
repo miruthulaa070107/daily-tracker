@@ -1,0 +1,410 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Poppins', sans-serif;
+}
+
+/* === BACKGROUND IMAGE (COLD ANIME THEME) === */
+body {
+  /* OPTION 1: Free online winter anime style image (light, non-intrusive) */
+  background-image: url('https://www.transparenttextures.com/patterns/snow.png'), 
+                    linear-gradient(135deg, #dceaff 0%, #f0f4ff 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: auto, cover;
+  
+  /* OPTION 2: Use your own local image - uncomment below and add 'bg.jpg' in same folder */
+  /* background-image: url('bg.jpg'); */
+  /* background-size: cover; */
+  /* background-position: center; */
+  /* background-attachment: fixed; */
+  
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+/* === SIDE DECORATIONS (fill empty space) === */
+body::before {
+  content: "❄️";
+  font-size: 120px;
+  position: fixed;
+  left: 10px;
+  top: 20%;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(-15deg);
+}
+
+body::after {
+  content: "🎴";
+  font-size: 140px;
+  position: fixed;
+  right: 10px;
+  bottom: 15%;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(10deg);
+}
+
+/* additional floating elements */
+.floating-icon-left {
+  position: fixed;
+  left: 20px;
+  bottom: 30%;
+  font-size: 60px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-icon-right {
+  position: fixed;
+  right: 20px;
+  top: 30%;
+  font-size: 70px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* you can add more via JS or pure CSS - I'll add two more via pseudo */
+@media (min-width: 1200px) {
+  body {
+    padding: 2rem 3rem;
+  }
+}
+
+/* keep main content above background */
+.app-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.brand h1 {
+  font-size: 2.3rem;
+  background: linear-gradient(120deg, blue, blue, gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand p {
+  color: #2c4f6e;
+  font-weight: 500;
+  background: rgba(255,255,240,0.6);
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 40px;
+  backdrop-filter: blur(2px);
+}
+
+.cards-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(2px);
+  border-radius: 2rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+  padding: 1.6rem 1.8rem;
+  width: 350px;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255,255,255,0.8);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  background: white;
+  box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 5px solid #6c8fbf;
+  padding-left: 14px;
+  color: #1e3a4d;
+}
+
+.input-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.double-input {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #cbdbe6;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  background: white;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #6c8fc7;
+  box-shadow: 0 0 0 3px rgba(108, 143, 199, 0.2);
+}
+
+button {
+  background: #4f6f8f;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 2rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: 0.15s;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+button:hover {
+  background: #2c4b6e;
+  transform: scale(0.97);
+}
+
+.habit-list, .expense-list {
+  list-style: none;
+  margin-top: 1rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.habit-item, .expense-item {
+  background: #f8fafd;
+  margin-bottom: 10px;
+  padding: 0.7rem 1rem;
+  border-radius: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e2edf2;
+}
+
+.habit-info {
+  flex: 1;
+  cursor: pointer;
+}
+
+.habit-name {
+  font-weight: 600;
+  color: #1f3b4c;
+  display: block;
+}
+
+.habit-time {
+  font-size: 0.7rem;
+  color: #6c86a3;
+  margin-top: 4px;
+}
+
+.completed-habit .habit-name {
+  text-decoration: line-through;
+  color: #8aa0b5;
+}
+
+.delete-item {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 6px;
+  color: #b91c1c;
+  opacity: 0.7;
+}
+
+.delete-item:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.expense-detail {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.expense-reason {
+  font-weight: 500;
+}
+
+.expense-amount {
+  background: #e2eaf1;
+  padding: 2px 10px;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+
+.total-box {
+  margin-top: 12px;
+  background: #eef3fa;
+  border-radius: 2rem;
+  padding: 8px 16px;
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #1e4a6e;
+}
+
+.mood-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.mood-btn {
+  background: #eef2f9;
+  border: none;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 60px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 500;
+  color: #2c4f6e;
+}
+
+.mood-btn.active {
+  background: #6c8fbf;
+  color: white;
+  box-shadow: 0 2px 8px rgba(108, 143, 199, 0.4);
+}
+
+#moodDisplay {
+  margin-top: 10px;
+  font-weight: 500;
+  background: #eef2fa;
+  padding: 8px 14px;
+  border-radius: 40px;
+  display: inline-block;
+}
+
+.aimpani-corner {
+  margin-top: 1rem;
+  background: linear-gradient(115deg, #f0f4fe, #ffffff);
+  border-radius: 2rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid #cddef5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.aimpani-corner:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+}
+
+.aimpani-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aimpani-icon {
+  font-size: 2rem;
+}
+
+.aimpani-text {
+  font-weight: 600;
+  color: #2b4f6e;
+}
+
+.aimpani-tag {
+  background: #e3edf9;
+  padding: 5px 12px;
+  border-radius: 60px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.aimpani-click {
+  font-size: 0.7rem;
+  color: #4f6f8f;
+}
+
+.hint {
+  font-size: 0.7rem;
+  margin-top: 8px;
+  color: #6c86a3;
+}
+
+footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  color: #2c5a7a;
+  background: rgba(255,255,240,0.5);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 4px 16px;
+  border-radius: 40px;
+}
+
+/* toast animation already in JS, but ensure it's on top */
+.toast-msg {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e3a4d;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  z-index: 1000;
+  pointer-events: none;
+  animation: fadeUp 2s ease forwards;
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}

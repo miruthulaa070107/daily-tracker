@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Daily Tracker · Aimpani Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <div class="brand">
+    <h1>📆 Daily Tracker · Aimpani🌟</h1>
+    <p>habits · expenses · mood — all in one cozy corner</p>
+  </div>
+
+  <div class="cards-panel">
+    <!-- HABITS CARD -->
+    <div class="card">
+      <h2>📋 Daily Routine</h2>
+      <div class="input-stack">
+        <div class="double-input">
+          <input type="text" id="habitNameInput" placeholder="e.g., Meditation, Coding" autocomplete="off">
+          <input type="time" id="habitTimeInput" class="habit-time-input">
+        </div>
+        <button id="addHabitBtn">➕ Add habit</button>
+      </div>
+      <ul class="habit-list" id="habitListContainer">
+        <li style="justify-content:center; opacity:0.6;">✨ add your first habit ✨</li>
+      </ul>
+      <div class="hint">💡 Click habit to mark complete · ❌ to delete · ⏰ reminder at set time</div>
+    </div>
+
+    <!-- EXPENSE CARD -->
+    <div class="card">
+      <h2>💸 Expense</h2>
+      <div class="input-stack">
+        <div class="double-input">
+          <input type="text" id="expenseReason" placeholder="Reason (coffee, book, ...)">
+          <input type="number" id="expenseAmount" placeholder="Amount £" step="0.01">
+        </div>
+        <button id="addExpenseBtn">➕ Add expense</button>
+      </div>
+      <ul class="expense-list" id="expenseListContainer">
+        <li style="justify-content:center; opacity:0.6;">no expenses yet</li>
+      </ul>
+      <div class="total-box" id="totalDisplay">Total: £0.00</div>
+    </div>
+
+    <!-- MOOD CARD -->
+    <div class="card">
+      <h2>😊 Mood</h2>
+      <div class="mood-buttons" id="moodButtons">
+        <button class="mood-btn" data-mood="😊 Happy">😊 Happy</button>
+        <button class="mood-btn" data-mood="😌 Chill">😌 Chill</button>
+        <button class="mood-btn" data-mood="⚡ Energetic">⚡ Energetic</button>
+        <button class="mood-btn" data-mood="🌙 Tired">🌙 Tired</button>
+        <button class="mood-btn" data-mood="🎨 Creative">🎨 Creative</button>
+      </div>
+      <div id="moodDisplay">✨ no mood selected yet</div>
+    </div>
+  </div>
+
+  <!-- CREATIVE AIMPAINI CORNER -->
+  <div class="aimpani-corner" id="aimpaniBox">
+    <div class="aimpani-left">
+      <span class="aimpani-icon">🎴❄️</span>
+      <div class="aimpani-text">
+        <strong>✦ Aimpani Corner ✦</strong><br>
+        <span>Navate · Mooramur · Crajava · HDMaluspannegra</span>
+      </div>
+    </div>
+    <div class="aimpani-tag">🧊 cold original · creative konjo</div>
+    <div class="aimpani-click">✨ click for a spark ✨</div>
+  </div>
+  <footer>💾 auto-saves everything · your daily companion</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+   
